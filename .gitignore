@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Next.js build outputs
+.next/
+out/
+
+# Vercel CLI link state
+.vercel/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Local environment secrets
+.env*
+
+# QA / Playwright transient test outputs
+.playwright-qa/
+.audit-qa/
+test-results/
+playwright-report/
+playwright-results.json
+
+# OS files
+.DS_Store
+Thumbs.db

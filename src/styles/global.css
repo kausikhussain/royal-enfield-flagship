@@ -1,0 +1,257 @@
+/* ==========================================================================
+   ROYAL ENFIELD DIGITAL FLAGSHIP — GLOBAL FOUNDATION, CONTRAST & FOCUS
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--foundry-ink);
+  color: var(--text-on-dark);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.56;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--foundry-ink);
+  color: var(--text-on-dark);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Screen-reader only helper */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--brushed-brass);
+  color: var(--foundry-ink);
+  font-weight: 700;
+  border-radius: var(--radius-xs);
+  transition: top var(--dur-fast) var(--ease-architectural);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--gallery-white);
+  outline-offset: 2px;
+}
+
+/* Universal WCAG 2.2 AA Focus Indicators */
+:focus-visible {
+  outline: 2px solid var(--brushed-brass);
+  outline-offset: 3px;
+}
+
+/* Reusable Buttons & Interactive States */
+.re-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.68rem 1.3rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "wght" 700, "wdth" 92;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-architectural),
+    border-color var(--dur-fast) var(--ease-architectural),
+    color var(--dur-fast) var(--ease-architectural),
+    transform var(--dur-fast) var(--ease-architectural),
+    box-shadow var(--dur-fast) var(--ease-architectural);
+}
+
+.re-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.re-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.re-btn--crimson {
+  background: var(--heritage-crimson);
+  color: #ffffff;
+  border-color: var(--heritage-crimson);
+}
+
+.re-btn--crimson:hover:not(:disabled) {
+  background: var(--accent-crimson-hover);
+  border-color: var(--accent-crimson-hover);
+  box-shadow: 0 8px 24px rgba(165, 43, 40, 0.32);
+}
+
+.re-btn--brass {
+  background: var(--brushed-brass);
+  color: #0b0b0a;
+  border-color: var(--brushed-brass);
+}
+
+.re-btn--brass:hover:not(:disabled) {
+  background: var(--accent-brass-bright);
+  border-color: var(--accent-brass-bright);
+}
+
+.re-btn--ghost {
+  background: rgba(23, 23, 21, 0.82);
+  color: var(--gallery-white);
+  border-color: var(--border-dark-strong);
+}
+
+.re-btn--ghost:hover:not(:disabled) {
+  border-color: var(--brushed-brass);
+  color: var(--accent-brass-bright);
+  background: rgba(36, 36, 33, 0.94);
+}
+
+.re-btn--light-outline {
+  background: transparent;
+  color: var(--text-on-light);
+  border-color: rgba(11, 11, 10, 0.28);
+}
+
+.re-btn--light-outline:hover:not(:disabled) {
+  border-color: var(--foundry-ink);
+  background: rgba(11, 11, 10, 0.06);
+}
+
+/* Badges */
+.re-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-dark-hairline);
+  background: rgba(23, 23, 21, 0.88);
+  color: var(--text-on-dark-muted);
+}
+
+.re-badge--brass {
+  border-color: var(--border-brass-hairline);
+  color: var(--accent-brass-bright);
+  background: rgba(185, 150, 88, 0.12);
+}
+
+.re-badge--crimson {
+  border-color: rgba(165, 43, 40, 0.55);
+  color: #ffc2c0;
+  background: rgba(165, 43, 40, 0.2);
+}
+
+/* Form Elements & Tables */
+.re-input,
+.re-select,
+.re-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  background: var(--foundry-ink);
+  border: 1px solid var(--border-dark-strong);
+  border-radius: var(--radius-xs);
+  color: var(--gallery-white);
+  font-size: 0.94rem;
+  transition: border-color var(--dur-fast) ease;
+}
+
+.re-input:focus,
+.re-select:focus,
+.re-textarea:focus {
+  border-color: var(--brushed-brass);
+  outline: none;
+}
+
+.re-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-dark-hairline);
+  border-radius: var(--radius-xs);
+}
+
+.re-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+.re-table th,
+.re-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-dark-hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.re-table th {
+  background: var(--cast-slate);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brushed-brass);
+}

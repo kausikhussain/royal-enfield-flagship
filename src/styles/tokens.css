@@ -1,0 +1,96 @@
+/* ==========================================================================
+   ROYAL ENFIELD — THE ULTIMATE DIGITAL FLAGSHIP
+   CENTRALIZED DESIGN SYSTEM TOKENS
+   ========================================================================== */
+
+:root {
+  /* Core Foundry, Graphite & Gallery Surface Palette */
+  --foundry-ink: #0b0b0a;        /* Foundry Black */
+  --cast-slate: #171715;         /* Deep Graphite */
+  --deep-charcoal: #242421;      /* Carbon */
+  --parchment: #f1ede4;          /* Warm Ivory */
+  --gallery-white: #f9f7f2;      /* Gallery White */
+  --aged-bone: #d9d0c1;          /* Aged Bone */
+  --brushed-brass: #b99658;      /* Brushed Brass */
+  --heritage-crimson: #a52b28;   /* Heritage Crimson */
+  --muted-steel: #85837e;        /* Muted Steel */
+  --pewter: #85837e;             /* Alias for legacy utilities */
+  --warm-concrete: #b8b0a4;      /* Warm Concrete */
+  --warm-steel: #b8b0a4;
+  --muted-leather: #735742;
+
+  /* Semantic Surface & Contrast Tokens (WCAG 2.2 AA verified >= 4.5:1) */
+  --surface-dark-0: var(--foundry-ink);
+  --surface-dark-1: var(--cast-slate);
+  --surface-dark-2: var(--deep-charcoal);
+  --surface-light-0: var(--parchment);
+  --surface-light-1: var(--gallery-white);
+  --surface-concrete: var(--warm-concrete);
+  --surface-glass: rgba(11, 11, 10, 0.88);
+  --surface-glass-warm: rgba(23, 23, 21, 0.94);
+
+  --text-on-dark: #f9f7f2;
+  --text-on-dark-muted: #c9c1b4;   /* >= 8.2:1 on #0B0B0A, >= 6.8:1 on #171715 */
+  --text-on-dark-subtle: #a49d92;  /* >= 5.2:1 on #171715 */
+  --text-on-light: #12110f;
+  --text-on-light-muted: #45413b;  /* >= 8.4:1 on #F1EDE4 / #F9F7F2 */
+
+  --accent-brass: var(--brushed-brass);
+  --accent-brass-bright: #d4b272;
+  --accent-crimson: var(--heritage-crimson);
+  --accent-crimson-hover: #be3330;
+
+  --border-dark-hairline: rgba(217, 208, 193, 0.14);
+  --border-dark-strong: rgba(217, 208, 193, 0.28);
+  --border-brass-hairline: rgba(185, 150, 88, 0.42);
+  --border-light-hairline: rgba(11, 11, 10, 0.14);
+
+  /* Editorial & Industrial Typography Stacks */
+  --font-display: "Saira Variable", "Saira", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora Variable", "Lora", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid Architectural Scale */
+  --text-hero: clamp(2.85rem, 6.4vw, 6.5rem);
+  --text-h1: clamp(2.25rem, 4.8vw, 4.65rem);
+  --text-h2: clamp(1.75rem, 3.3vw, 3.15rem);
+  --text-h3: clamp(1.25rem, 1.85vw, 1.75rem);
+  --text-body: clamp(0.96rem, 1.04vw, 1.06rem);
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* 12-Column Grid, Gutters & Elevations */
+  --gutter: clamp(1rem, 3.6vw, 3.75rem);
+  --max-width: 1440px;
+  --prose-max: 64ch;
+  --nav-height: 76px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  /* Motion Timing */
+  --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-mechanical: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 380ms;
+  --dur-slow: 720ms;
+
+  /* Layer Z-Index Hierarchy */
+  --z-canvas: 1;
+  --z-stage-ui: 10;
+  --z-sticky: 30;
+  --z-header: 60;
+  --z-drawer: 80;
+  --z-modal: 100;
+  --z-preloader: 120;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-mid: 1ms;
+    --dur-slow: 1ms;
+  }
+}

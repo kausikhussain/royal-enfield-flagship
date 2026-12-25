@@ -1,0 +1,56 @@
+/* ==========================================================================
+   ROYAL ENFIELD DIGITAL FLAGSHIP — TYPOGRAPHY SYSTEM
+   Condensed Industrial Display · Space Grotesk UI · Lora Editorial · IBM Plex Mono
+   ========================================================================== */
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variation-settings: "wght" 900, "wdth" 82;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.editorial-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.tech-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.eyebrow-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brushed-brass);
+}
+
+.eyebrow-label::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.kinetic-word {
+  display: inline-block;
+  font-variation-settings: "wght" 900, "wdth" var(--kw, 82);
+  transition: font-variation-settings 220ms var(--ease-architectural);
+  will-change: font-variation-settings;
+}
