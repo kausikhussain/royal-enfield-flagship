@@ -13,8 +13,8 @@
 [![Live Deployment](https://img.shields.io/badge/Vercel-Live%20Production-0B0B0A?style=for-the-badge&logo=vercel&logoColor=B99658)](https://royal-enfield-flagship.vercel.app)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15%20App%20Router-171715?style=for-the-badge&logo=nextdotjs&logoColor=F9F7F2)](https://nextjs.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-Direct%20WebGL-0B0B0A?style=for-the-badge&logo=threedotjs&logoColor=B99658)](https://threejs.org/)
-[![Playwright QA](https://img.shields.io/badge/Playwright-24%2F24%20Passed-A52B28?style=for-the-badge&logo=playwright&logoColor=F9F7F2)](./FUNCTIONAL_TEST_REPORT.md)
-[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2%20AA-0%20Violations-B99658?style=for-the-badge&labelColor=0B0B0A)](./ACCESSIBILITY_REPORT.md)
+[![Playwright QA](https://img.shields.io/badge/Playwright-24%2F24%20Passed-A52B28?style=for-the-badge&logo=playwright&logoColor=F9F7F2)](./docs/reports/FUNCTIONAL_TEST_REPORT.md)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2%20AA-0%20Violations-B99658?style=for-the-badge&labelColor=0B0B0A)](./docs/reports/ACCESSIBILITY_REPORT.md)
 
 <p>
   <a href="https://royal-enfield-flagship.vercel.app"><strong>Visit Live Flagship ↗</strong></a>
@@ -208,7 +208,7 @@ Additional verified routes: `/ownership` (asymmetric editorial Service Cost Calc
 
 ## Architecture & Design System
 
-### Visual Tokens & Typography ([DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md))
+### Visual Tokens & Typography ([DESIGN_SYSTEM.md](./docs/reports/DESIGN_SYSTEM.md))
 
 | Token | Hex | Role |
 |---|---|---|
@@ -232,25 +232,28 @@ Typography bundles self-hosted `@fontsource-variable/saira`, `@fontsource/space-
 
 ```text
 .
+├── docs/
+│   ├── reports/             # 14 architecture, design system, product-source & QA deliverables
+│   └── screenshots/         # 16 verified showcase & route captures referenced by README
 ├── public/media/
-│   ├── architecture/          # 2 architectural concept renders (exterior & interior gallery; zero AI bikes)
-│   ├── bikes/<slug>/          # 150 OEM studio profile PNG/WebPs, variant shots, engine & gallery assets
-│   └── heritage/              # 10 verified Wikimedia Commons & public-domain photographs
+│   ├── architecture/        # 2 architectural concept renders (exterior & interior gallery; zero AI bikes)
+│   ├── bikes/<slug>/        # 150 OEM studio profile PNG/WebPs, variant shots, engine & gallery assets
+│   └── heritage/            # 10 verified Wikimedia Commons & public-domain photographs
 ├── scripts/
-│   └── check-catalog.mjs      # Pre-build CI gate enforcing 162 assets, 17 models, zero duplicates or mocks
+│   └── check-catalog.mjs    # Pre-build CI gate enforcing 162 assets, 17 models, zero duplicates or mocks
 ├── src/
-│   ├── app/                   # Next.js App Router pages (/, /models, /models/[slug], /compare, /pricing, /dealers, /ownership, /experiences, /archives, /legal, /api/*)
+│   ├── app/                 # Next.js App Router pages (/, /models, /models/[slug], /compare, /pricing, /dealers, /ownership, /experiences, /archives, /legal, /api/*)
 │   ├── components/
-│   │   ├── home/              # ArrivalSection, ShowroomSection, PavilionSection, FamiliesSection, EngineeringSection, DispatchesSection, ExchangeSection
-│   │   ├── layout/            # Header (mega-menu + mobile focus-trap drawer), Footer, Preloader
-│   │   ├── modals/            # GarageDrawer, EnquiryModal, LightboxModal
+│   │   ├── home/            # ArrivalSection, ShowroomSection, PavilionSection, FamiliesSection, EngineeringSection, DispatchesSection, ExchangeSection
+│   │   ├── layout/          # Header (mega-menu + mobile focus-trap drawer), Footer, Preloader
+│   │   ├── modals/          # GarageDrawer, EnquiryModal, LightboxModal
 │   │   └── models|compare|dealers|pricing|archives/
-│   ├── data/                  # bikes.ts (17 active + Scram 411 archive), dealers.json (4,031 records), assetManifest.ts, engineering.ts, pavilion.ts, families.ts, dispatches.ts
-│   ├── lib/                   # scrollDirector.ts, atelierAudio.ts, enquirySchema.ts, rateLimiter.ts, format.ts
-│   ├── state/showroomStore.ts # Shared Garage, Compare & Recently Inspected state
-│   ├── styles/                # Modular plain-CSS token, typography, 12-col layout, motion & section sheets
-│   └── three/                 # ShowroomEngine.ts, PavilionEngine.ts, textureCache.ts
-└── tests/e2e.spec.ts          # 24-test Chromium & WebKit E2E + responsive + Axe WCAG 2.2 AA suite
+│   ├── data/                # bikes.ts (17 active + Scram 411 archive), dealers.json (4,031 records), assetManifest.ts, engineering.ts, pavilion.ts, families.ts, dispatches.ts
+│   ├── lib/                 # scrollDirector.ts, atelierAudio.ts, enquirySchema.ts, rateLimiter.ts, format.ts
+│   ├── state/showroomStore.ts
+│   ├── styles/              # Modular plain-CSS token, global, typography, 12-col layout, motion & section sheets
+│   └── three/               # ShowroomEngine.ts, PavilionEngine.ts, textureCache.ts
+└── tests/e2e.spec.ts        # 24-test Chromium & WebKit E2E + responsive + Axe WCAG 2.2 AA suite
 ```
 
 </details>
@@ -263,20 +266,20 @@ Every commit and deployment is backed by automated validation suites documented 
 
 | Gate | Command / Harness | Latest Verified Result | Report |
 |---|---|---|---|
-| **Catalogue & Asset Guard** | `npm run check:catalog` | **Passed** (`162` assets on disk, `17` models + Scram 411 archive, `0` duplicate photos, `0` forbidden mocks) | [ASSET_MANIFEST.md](./ASSET_MANIFEST.md) |
-| **Strict Typecheck & Build** | `npm run typecheck && npm run build` | **Passed** (`0` TS errors, `39/39` routes built, `103 kB` shared First Load JS) | [PRODUCTION_READINESS.md](./PRODUCTION_READINESS.md) |
-| **Cross-Browser E2E Matrix** | `npx playwright test --workers=1` | **24 / 24 Passed** (`chromium-desktop`, `chromium-mobile`, `webkit-desktop`, `webkit-mobile`) | [FUNCTIONAL_TEST_REPORT.md](./FUNCTIONAL_TEST_REPORT.md) |
-| **WCAG 2.2 AA Accessibility** | `@axe-core/playwright` | **0 Critical / 0 Serious Violations** across `/`, `/models`, `/models/[slug]`, `/compare`, `/pricing`, `/dealers`, modals & reduced motion | [ACCESSIBILITY_REPORT.md](./ACCESSIBILITY_REPORT.md) |
-| **Visual & Responsive QA** | `320×568` to `1920×1080` visual audit | **Passed** (`0` broken images across all checked routes, `0` horizontal overflow) | [VISUAL_QA_REPORT.md](./VISUAL_QA_REPORT.md) |
+| **Catalogue & Asset Guard** | `npm run check:catalog` | **Passed** (`162` assets on disk, `17` models + Scram 411 archive, `0` duplicate photos, `0` forbidden mocks) | [ASSET_MANIFEST.md](./docs/reports/ASSET_MANIFEST.md) |
+| **Strict Typecheck & Build** | `npm run typecheck && npm run build` | **Passed** (`0` TS errors, `39/39` routes built, `103 kB` shared First Load JS) | [PRODUCTION_READINESS.md](./docs/reports/PRODUCTION_READINESS.md) |
+| **Cross-Browser E2E Matrix** | `npx playwright test --workers=1` | **24 / 24 Passed** (`chromium-desktop`, `chromium-mobile`, `webkit-desktop`, `webkit-mobile`) | [FUNCTIONAL_TEST_REPORT.md](./docs/reports/FUNCTIONAL_TEST_REPORT.md) |
+| **WCAG 2.2 AA Accessibility** | `@axe-core/playwright` | **0 Critical / 0 Serious Violations** across `/`, `/models`, `/models/[slug]`, `/compare`, `/pricing`, `/dealers`, modals & reduced motion | [ACCESSIBILITY_REPORT.md](./docs/reports/ACCESSIBILITY_REPORT.md) |
+| **Visual & Responsive QA** | `320×568` to `1920×1080` visual audit | **Passed** (`0` broken images across all checked routes, `0` horizontal overflow) | [VISUAL_QA_REPORT.md](./docs/reports/VISUAL_QA_REPORT.md) |
 
 <details>
 <summary><strong>All Engineering, Product & QA Reports</strong></summary>
 
-- [PROJECT_AUDIT.md](./PROJECT_AUDIT.md) & [VISUAL_REFINEMENT_AUDIT.md](./VISUAL_REFINEMENT_AUDIT.md) — Baseline architectural and pixel-level visual audit findings
-- [ARCHITECTURE.md](./ARCHITECTURE.md) & [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) — System boundaries, Three.js memory lifecycle, and CSS token specifications
-- [PRODUCT_DATA_SOURCES.md](./PRODUCT_DATA_SOURCES.md) — Model-by-model official India specification URLs, pricing verification dates, and documented discrepancies
-- [RESPONSIVE_REPORT.md](./RESPONSIVE_REPORT.md) & [PERFORMANCE_REPORT.md](./PERFORMANCE_REPORT.md) — Viewport breakdown and headless CLS/FCP/bundle telemetry
-- [OWNER_ACTIONS.md](./OWNER_ACTIONS.md) — Required CRM/email secrets, distributed Redis setup, and licensing actions prior to commercial use
+- [PROJECT_AUDIT.md](./docs/reports/PROJECT_AUDIT.md) & [VISUAL_REFINEMENT_AUDIT.md](./docs/reports/VISUAL_REFINEMENT_AUDIT.md) — Baseline architectural and pixel-level visual audit findings
+- [ARCHITECTURE.md](./docs/reports/ARCHITECTURE.md) & [DESIGN_SYSTEM.md](./docs/reports/DESIGN_SYSTEM.md) — System boundaries, Three.js memory lifecycle, and CSS token specifications
+- [PRODUCT_DATA_SOURCES.md](./docs/reports/PRODUCT_DATA_SOURCES.md) — Model-by-model official India specification URLs, pricing verification dates, and documented discrepancies
+- [RESPONSIVE_REPORT.md](./docs/reports/RESPONSIVE_REPORT.md) & [PERFORMANCE_REPORT.md](./docs/reports/PERFORMANCE_REPORT.md) — Viewport breakdown and headless CLS/FCP/bundle telemetry
+- [OWNER_ACTIONS.md](./docs/reports/OWNER_ACTIONS.md) — Required CRM/email secrets, distributed Redis setup, and licensing actions prior to commercial use
 
 </details>
 
